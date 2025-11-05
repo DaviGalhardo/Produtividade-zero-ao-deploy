@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cadastro Moderno — Do Zero ao Deploy</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <section class="card">
+      <h1 class="logo">Cadastro</h1>
+
+      <form id="registration-form" class="form" novalidate>
+        <div class="row">
+          <label for="name">Nome completo</label>
+          <input id="name" name="name" type="text" placeholder="Seu nome" required />
+        </div>
+
+        <div class="row">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="seu@exemplo.com" required />
+        </div>
+
+        <div class="row two-col">
+          <div>
+            <label for="password">Senha</label>
+            <input id="password" name="password" type="password" minlength="8" placeholder="********" required />
+          </div>
+          <div>
+            <label for="confirm">Confirmar senha</label>
+            <input id="confirm" name="confirm" type="password" minlength="8" placeholder="********" required />
+          </div>
+        </div>
+
+        <div class="row">
+          <label for="role">Perfil</label>
+          <select id="role" name="role">
+            <option value="user">Usuário</option>
+            <option value="restaurante">Restaurante</option>
+            <option value="artista">Artista</option>
+          </select>
+        </div>
+
+        <div class="row actions">
+          <button id="submit" type="submit" class="btn primary">Criar conta</button>
+        </div>
+
+        <div id="feedback" class="feedback" aria-live="polite"></div>
+      </form>
+    </section>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

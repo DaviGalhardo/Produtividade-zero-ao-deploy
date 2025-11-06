@@ -161,18 +161,38 @@ form.addEventListener('submit', async (e) => {
   submitBtn.textContent = 'Enviando...';
 
   try {
-    // Simulação de processamento local
-    await new Promise(r => setTimeout(r, 700));
+    // Tenta enviar para a rota server-side (/api/createUser). Se não configurado, cai para simulação.
+    const apiUrl = '/api/createUser';
+    let usedApi = false;
+    try {
+      const resp = await fetch(apiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: payload.name, email: payload.email, role: payload.role })
+      });
 
-    // Exemplo: se o perfil for restaurante, podemos criar uma instância
-    if (payload.role === 'restaurante') {
-      const rest = new Restaurante({ nome: payload.name, endereco: payload.email });
-      // nota: endereco temporário está sendo usado para fins de demo
-      // aqui você pode chamar a Data API para persistir o restaurante
-      console.log('Restaurante criado (demo):', rest);
+      const json = await resp.json();
+      if (resp.ok) {
+        feedback.textContent = 'Conta criada com sucesso.';
+        usedApi = true;
+      } else {
+        console.warn('API createUser respondeu com erro:', json);
+      }
+    } catch (err) {
+      // falha ao chamar a API (provavelmente não configurada localmente) — continuar com demo
+      console.warn('Falha ao chamar /api/createUser — usando fallback local', err);
     }
 
-    feedback.textContent = 'Conta criada com sucesso (demo).';
+    if (!usedApi) {
+      // Simulação de processamento local
+      await new Promise(r => setTimeout(r, 700));
+      if (payload.role === 'restaurante') {
+        const rest = new Restaurante({ nome: payload.name, endereco: payload.email });
+        console.log('Restaurante criado (demo):', rest);
+      }
+      feedback.textContent = 'Conta criada com sucesso (demo).';
+    }
+
     form.reset();
   } catch (err) {
     console.error(err);
